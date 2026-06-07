@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Prime | Infinite Growth Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #f8fafc;
+            --surface-card: #ffffff;
+            --text-main: #0f172a;
+            --text-secondary: #64748b;
+            --border-line: #e2e8f0;
+            
+            /* Universal Brand System Matrix */
+            --cls-primary: #4f46e5;
+            --cls-primary-hover: #4338ca;
+            --cls-success: #10b981;
+            --cls-danger: #ef4444;
+            
+            /* Respective Platform Theme Enforcements */
+            --theme-instagram-solid: #e1306c;
+            --theme-youtube: #ff0000;
+            --theme-facebook: #1877f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Persistent Header Navigation Bar */
+        header {
+            background: var(--surface-card);
+            border-bottom: 1px solid var(--border-line);
+            padding: 1.25rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-logo span {
+            color: var(--cls-primary);
+        }
+
+        /* Responsive Main Application Container Workspace Layout */
+        .app-workspace {
+            max-width: 1000px;
+            width: 100%;
+            margin: 2rem auto 3rem auto;
+            padding: 0 1.5rem;
+            flex: 1;
+        }
+
+        /* ==========================================================================
+           HIGH-CONVERSION PSYCHOLOGICAL PROMOTIONAL MARKETING BANNER SYSTEM
+           ========================================================================== */
+        .promo-fomo-banner {
+            background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
+            border: 2px solid #6366f1;
+            border-radius: 1rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 12px 30px -10px rgba(79, 70, 229, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-fomo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -30%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+            transform: rotate(30deg);
+            animation: shineBanner 4s infinite linear;
+        }
+
+        @keyframes shineBanner {
+            0% { transform: translate(-100%, -50%) rotate(30deg); }
+            100% { transform: translate(200%, -50%) rotate(30deg); }
+        }
+
+        .promo-left-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            z-index: 2;
+        }
+
+        .discount-badge-art {
+            background: linear-gradient(135deg, #ff2a7a 0%, #ff6036 100%);
+            font-weight: 900;
+            font-size: 1.5rem;
+            padding: 0.6rem 1.25rem;
+            border-radius: 0.75rem;
+            letter-spacing: -0.5px;
+            box-shadow: 0 4px 15px rgba(255, 42, 122, 0.4);
+            animation: pulseScale 2s infinite alternate ease-in-out;
+            text-align: center;
+            line-height: 1.1;
+        }
+        
+        .discount-badge-art span {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        @keyframes pulseScale {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .promo-msg-headline {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.25px;
+            margin-bottom: 0.25rem;
+        }
+
+        .promo-msg-sub {
+            color: #c7d2fe;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pulse-dot-live {
+            width: 8px;
+            height: 8px;
+            background-color: var(--cls-success);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulseDot 1.5s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .promo-right-counter-action {
+            text-align: right;
+            z-index: 2;
+        }
+
+        .counter-ticker-wrapper {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+
+        .counter-ticker-wrapper span {
+            color: #ffde43;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .promo-grab-action-btn {
+            background: #ffffff;
+            color: #1e1b4b;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(255,255,255,0.15);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .promo-grab-action-btn:hover {
+            background: #6366f1;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Next-by-Next Interactive Step Wizard Card Panels Matrix */
+        .wizard-panel-box {
+            background: var(--surface-card);
+            border: 1px solid var(--border-line);
+            border-radius: 1.25rem;
+            padding: 2.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            display: none;
+        }
+
+        .wizard-panel-box.active-step {
+            display: block;
+            animation: slideNext 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideNext {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wizard-heading {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .wizard-subtext {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        /* Step 1: Responsive Grid Engine Configuration Branch */
+        .platform-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .platform-select-btn {
+            background: var(--bg-canvas);
+            border: 2px solid var(--border-line);
+            border-radius: 1rem;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            color: var(--text-main);
+            width: 100%;
+        }
+
+        .platform-select-btn:hover, .platform-select-btn:focus {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.08);
+            outline: none;
+        }
+
+        /* Platform Graphics Scale Integrations */
+        .platform-logo-img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            mix-blend-mode: multiply; 
+        }
+
+        .fallback-svg-logo {
+            width: 52px;
+            height: 52px;
+        }
+
+        .btn-platform-ig:hover, .btn-platform-ig:focus { border-color: var(--theme-instagram-solid); color: var(--theme-instagram-solid); }
+        .btn-platform-yt:hover, .btn-platform-yt:focus { border-color: var(--theme-youtube); color: var(--theme-youtube); }
+        .btn-platform-fb:hover, .btn-platform-fb:focus { border-color: var(--theme-facebook); color: var(--theme-facebook); }
+
+        /* Step 2 & 3: Input Form Structures Configuration Block */
+        .form-row-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-row-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+        }
+
+        .styled-select-menu, .styled-text-input {
+            width: 100%;
+            padding: 1.1rem 1.25rem;
+            border: 2px solid var(--border-line);
+            border-radius: 0.85rem;
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            background-color: var(--surface-card);
+            transition: all 0.2s ease;
+            appearance: none;
+        }
+
+        .styled-select-menu:focus, .styled-text-input:focus {
+            border-color: var(--cls-primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Dynamic Selection Rate Metrics Overlay */
+        .rate-badge {
+            display: inline-block;
+            background: #eddffd;
+            color: var(--cls-primary);
+            padding: 0.4rem 0.85rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 0.6rem;
+        }
+
+        .inline-promo-alert-pill {
+            display: block;
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            color: var(--cls-danger);
+            padding: 0.75rem 1rem;
+            border-radius: 0.6rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-top: 0.75rem;
+        }
+
+        /* Order Summary Card Container Row Box */
+        .ordered-summary-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-line);
+            border-radius: 0.85rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .ordered-summary-list {
+            list-style-type: decimal;
+            padding-left: 1.25rem;
+        }
+
+        .ordered-summary-list li {
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .ordered-summary-list li span {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Desktop Native 2-Column Split Checkout Area Context Grid */
+        .checkout-split-area {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* Payment QR Wrapper Context Elements Box */
+        .payment-qr-wrapper-box {
+            border: 2px dashed var(--border-line);
+            padding: 2rem 1.5rem;
+            border-radius: 1.25rem;
+            text-align: center;
+            background: var(--bg-canvas);
+            position: sticky;
+            top: 100px;
+        }
+
+        .qr-node-img-holder {
+            width: 190px;
+            height: 190px;
+            background: white;
+            margin: 1.25rem auto;
+            padding: 12px;
+            border: 1px solid var(--border-line);
+            border-radius: 0.75rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .qr-node-img-holder img { max-width: 100%; max-height: 100%; display: block; }
+
+        /* Interface Progress Wizard Footer Controller Elements Action Area */
+        .wizard-footer-nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2.5rem;
+            gap: 1rem;
+        }
+
+        .btn-control-trigger {
+            padding: 1.1rem 2rem;
+            border: none;
+            border-radius: 0.85rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-nav-prev { background: #e2e8f0; color: #475569; }
+        .btn-nav-prev:hover { background: #cbd5e1; }
+        .btn-nav-next { background: var(--cls-primary); color: white; margin-left: auto; }
+        .btn-nav-next:hover { background: var(--cls-primary-hover); }
+        .btn-nav-whatsapp { background: #25d366; color: white; width: 100%; text-align: center; padding: 1.25rem; font-size: 1.1rem; }
+        .btn-nav-whatsapp:hover { opacity: 0.95; transform: translateY(-1px); }
+
+        /* SMM Terminal Operational Progress Grid Registry Ledger Layout */
+        .ledger-table-section {
+            margin-top: 4rem;
+            background: var(--surface-card);
+            border: 1px solid var(--border-line);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px -10px rgba(0,0,0,0.02);
+        }
+
+        .table-header-title-bar {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-line);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .responsive-table-overflow { overflow-x: auto; width: 100%; }
+
+        .enterprise-ledger-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+            min-width: 800px;
+        }
+
+        .enterprise-ledger-table th, .enterprise-ledger-table td { padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border-line); }
+        .enterprise-ledger-table th { background: #f8fafc; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; }
+
+        .badge-status-node {
+            padding: 0.4rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .st-code-1 { background: #fee2e2; color: #991b1b; } 
+        .st-code-2 { background: #fef3c7; color: #92400e; } 
+        .st-code-3 { background: #dbeafe; color: #1e40af; } 
+        .st-code-4 { background: #d1fae5; color: #065f46; } 
+
+        /* ==========================================================================
+           UNIVERSAL MOBILE ENGINE LAYOUT MEDIA QUERY ADAPTATIONS MATRIX
+           ========================================================================= */
+        @media (max-width: 868px) {
+            header { padding: 1rem 1.25rem; }
+            .brand-logo { font-size: 1.3rem; }
+            .app-workspace { margin: 1rem auto; padding: 0 1rem; }
+            
+            .promo-fomo-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.25rem;
+                padding: 1.25rem;
+            }
+            .promo-right-counter-action {
+                text-align: left;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .counter-ticker-wrapper { margin-bottom: 0; }
+
+            .wizard-panel-box { padding: 1.5rem; border-radius: 1rem; }
+            .wizard-heading { font-size: 1.4rem; }
+            .wizard-subtext { font-size: 0.88rem; margin-bottom: 1.5rem; }
+
+            .platform-selection-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .platform-select-btn { padding: 1.5rem; flex-direction: row; justify-content: flex-start; gap: 1.25rem; font-size: 1rem; border-radius: 0.85rem; }
+            .platform-logo-img, .fallback-svg-logo { width: 40px; height: 40px; }
+
+            .checkout-split-area { grid-template-columns: 1fr; gap: 1.75rem; }
+            .payment-qr-wrapper-box { position: static; padding: 1.5rem 1rem; border-radius: 0.85rem; }
+            .qr-node-img-holder { width: 170px; height: 170px; }
+
+            .btn-control-trigger { padding: 1rem 1.5rem; font-size: 0.95rem; border-radius: 0.75rem; width: 48%; }
+            .btn-nav-next { margin-left: unset; }
+            .btn-nav-whatsapp { width: 100%; padding: 1.1rem; }
+
+            .ledger-table-section { margin-top: 2.5rem; border-radius: 1rem; }
+            .table-header-title-bar { padding: 1.25rem 1rem; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="brand-logo">Media<span>Prime</span></div>
+        </div>
+    </header>
+
+    <div class="app-workspace">
+
+        <div class="promo-fomo-banner">
+            <div class="promo-left-meta">
+                <div class="discount-badge-art">50%<span>OFF</span></div>
+                <div>
+                    <h3 class="promo-msg-headline">Flash Server Discount Activated!</h3>
+                    <p class="promo-msg-sub"><span class="pulse-dot-live"></span> Pricing slashed automatically for bulk resellers. GRAB NOW!</p>
+                </div>
+            </div>
+            <div class="promo-right-counter-action">
+                <div class="counter-ticker-wrapper">Slots Remaining: <span id="slots-live-counter">994</span> / 999</div>
+                <button class="promo-grab-action-btn" onclick="scrollToPlatforms()">Claim Offer 👇</button>
+            </div>
+        </div>
+
+        <div id="step-panel-1" class="wizard-panel-box active-step">
+            <h2 class="wizard-heading">Step 1: Choose Platform Engine</h2>
+            <p class="wizard-subtext">Select the specific network pipeline destination infrastructure configuration branch to begin deployment.</p>
+            
+            <div class="platform-selection-grid" id="platform-anchor-grid">
+                <button class="platform-select-btn btn-platform-ig" onclick="selectPlatformFlow('instagram')">
+                    <img class="platform-logo-img" src="https://static.vecteezy.com/system/resources/previews/024/170/870/large_2x/instagram-icon-logo-symbol-free-png.png" alt="Instagram Logo">
+                    INSTAGRAM
+                </button>
+                
+                <button class="platform-select-btn btn-platform-yt" onclick="selectPlatformFlow('youtube')">
+                    <svg class="fallback-svg-logo" viewBox="0 0 24 24" fill="var(--theme-youtube)"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    YOUTUBE
+                </button>
+                
+                <button class="platform-select-btn btn-platform-fb" onclick="selectPlatformFlow('facebook')">
+                    <svg class="fallback-svg-logo" viewBox="0 0 24 24" fill="var(--theme-facebook)"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    FACEBOOK
+                </button>
+            </div>
+        </div>
+
+        <div id="step-panel-2" class="wizard-panel-box">
+            <h2 class="wizard-heading">Step 2: Dropdown Package Selection</h2>
+            <p class="wizard-subtext">Drag open the dynamic filter selection dropdown element below to assign product specifications array blocks.</p>
+            
+            <div class="form-row-group">
+                <label id="dropdown-selection-platform-label">Available Server Services Bundles</label>
+                <div style="position: relative;">
+                    <select id="mainServiceDropdown" class="styled-select-menu" onchange="captureDropdownPackageValue()"></select>
+                    <div style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 0.8rem; color: var(--text-secondary);">▼</div>
+                </div>
+                <div id="dynamic-rate-label" class="rate-badge">Rate Metric Matrix: Calculating...</div>
+                <div class="inline-promo-alert-pill">🔥 50% Flash Discount applied directly onto the rate calculation protocol container!</div>
+            </div>
+
+            <div class="wizard-footer-nav-buttons">
+                <button class="btn-control-trigger btn-nav-prev" onclick="navigateWizardStep(1)">Back</button>
+                <button class="btn-control-trigger btn-nav-next" onclick="navigateWizardStep(3)">Next Step</button>
+            </div>
+        </div>
+
+        <div id="step-panel-3" class="wizard-panel-box">
+            <h2 class="wizard-heading">Step 3: Quantity & Payment Node</h2>
+            <p class="wizard-subtext">Input any custom quantity request payload metrics and settle computed configuration requirements links.</p>
+            
+            <div class="checkout-split-area">
+                <div>
+                    <div class="form-row-group">
+                        <label>Target Content URL / Profile Link</label>
+                        <input type="url" id="field-target-link" class="styled-text-input" placeholder="https://socialnetwork.com/profile-target" oninput="updateLiveSummaryFields()">
+                    </div>
+
+                    <div class="form-row-group">
+                        <label>Desired Quantity Amount</label>
+                        <input type="number" id="field-custom-qty" class="styled-text-input" value="1000" min="1" placeholder="Enter custom count amount (e.g. 2500)" oninput="updateLiveSummaryFields()">
+                    </div>
+
+                    <div class="ordered-summary-card">
+                        <h4 style="margin-bottom: 0.75rem; font-size: 0.9rem; text-transform: uppercase;">Ordered List Summary:</h4>
+                        <ol class="ordered-summary-list">
+                            <li>Tracking System ID: <span id="summary-lbl-id">--</span></li>
+                            <li>Target Channel: <span id="summary-lbl-platform">--</span></li>
+                            <li>Product Package: <span id="summary-lbl-package">--</span></li>
+                            <li>Entered Quantity: <span id="summary-lbl-qty" style="font-weight: 700;">1,000</span></li>
+                            <li>Calculated Fee Cost: <span id="summary-lbl-cost" style="font-weight: 800; color: var(--cls-primary);">₹0.00</span> <span style="font-size: 0.8rem; color: var(--cls-success); font-weight:700; margin-left:6px;">(50% Promo Locked)</span></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="payment-qr-wrapper-box">
+                    <h4 style="font-size: 0.9rem; letter-spacing: 0.25px;">Automated UPI QR Node</h4>
+                    <div class="qr-node-img-holder" id="dynamic-qr-canvas-placeholder"></div>
+                    <p style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); line-height: 1.4;">UPI Node VPA Address:<br><span style="color: var(--cls-primary); font-size: 0.9rem; word-break: break-all;">8131008688@fam</span></p>
+                </div>
+            </div>
+
+            <div class="wizard-footer-nav-buttons">
+                <button class="btn-control-trigger btn-nav-prev" onclick="navigateWizardStep(2)">Back</button>
+                <button class="btn-control-trigger btn-nav-next" style="background-color: var(--cls-success);" onclick="processFinalCheckoutSubmission()">Generate & Lock Order</button>
+            </div>
+        </div>
+
+        <div id="step-panel-4" class="wizard-panel-box">
+            <h2 class="wizard-heading" style="color: var(--cls-success);">🚀 Order Compiled!</h2>
+            <p class="wizard-subtext">Your custom details have been locked into the registry logs. Click below to forward the ticket to your desk.</p>
+            
+            <button class="btn-control-trigger btn-nav-whatsapp" onclick="dispatchPayloadToWhatsAppEndpoint()">Transmit Ticket To WhatsApp 💬</button>
+            
+            <div class="wizard-footer-nav-buttons" style="justify-content: flex-end;">
+                <button class="btn-control-trigger btn-nav-prev" style="background-color: var(--text-main); color:white; width: auto;" onclick="resetWizardPipelineFlow()">Place Another Order</button>
+            </div>
+        </div>
+
+
+        <div class="ledger-table-section">
+            <div class="table-header-title-bar">Realtime Server Operations Tracking Terminal Ledger</div>
+            <div class="responsive-table-overflow">
+                <table class="enterprise-ledger-table">
+                    <thead>
+                        <tr>
+                            <th>Order Identification Number</th>
+                            <th>Package Profile Item</th>
+                            <th>Target Redirection Destination Endpoint</th>
+                            <th>Spent Cost</th>
+                            <th>Deployment Progress Queue State Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="terminal-tbody-rows-registry">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 2.5rem 0;">No deployment operations logged inside processing pipeline database registers.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const DESCRIPTOR_WHATSAPP_PHONE = "918131008688";
+        const CORE_UPI_ADDRESS_ACCOUNT = "8131008688@fam";
+        
+        // Universal default metric baseline rate fallback context rules
+        const FALLBACK_PRICE_PER_THOUSAND = 2; 
+
+        // Targeted Product Architecture System Matrix
+        const PLATFORM_INFRASTRUCTURE_DATA_STORE = {
+            instagram: {
+                title: "📸 Instagram Infrastructure Services",
+                packages: [
+                    { name: "Instagram Followers (High Quality / Refill)", ratePerThousand: 49 },
+                    { name: "Instagram Likes (Real-looking & Fast)", ratePerThousand: 19 },
+                    { name: "Instagram Views / Reels Views", ratePerThousand: 1 }
+                ]
+            },
+            youtube: {
+                title: "▶️ YouTube Infrastructure Services",
+                packages: [
+                    { name: "YouTube Subscribers (Stable / No-Drop)", ratePerThousand: FALLBACK_PRICE_PER_THOUSAND },
+                    { name: "YouTube High-Retention Views", ratePerThousand: FALLBACK_PRICE_PER_THOUSAND },
+                    { name: "YouTube Video Likes", ratePerThousand: FALLBACK_PRICE_PER_THOUSAND }
+                ]
+            },
+            facebook: {
+                title: "👥 Facebook Infrastructure Services",
+                packages: [
+                    { name: "FB Page Likes + Followers (Combo)", ratePerThousand: FALLBACK_PRICE_PER_THOUSAND },
+                    { name: "FB Post Likes / Reactions", ratePerThousand: FALLBACK_PRICE_PER_THOUSAND },
+                    { name: "FB Video Views", ratePerThousand: FALLBACK_PRICE_PER_THOUSAND }
+                ]
+            }
+        };
+
+        let currentSelectedPlatformKey = "";
+        let currentSelectedPackageName = "";
+        let currentSelectedRatePerThousand = FALLBACK_PRICE_PER_THOUSAND;
+        let activeCompiledOrderIDHash = "";
+        let calculatedCurrentOrderCost = 0;
+        let currentCapturedQtyValue = 1000;
+        let localizedDatabaseLedgerArray = {};
+
+        // Fake Countdown Script Matrix to force constant psychological FOMO actions
+        let initialFakeRemainingSlots = 994;
+        const slotsIntervalLoop = setInterval(() => {
+            if (initialFakeRemainingSlots > 12) {
+                initialFakeRemainingSlots -= Math.floor(Math.random() * 3) + 1;
+                document.getElementById('slots-live-counter').innerText = initialFakeRemainingSlots;
+            } else {
+                clearInterval(slotsIntervalLoop);
+            }
+        }, 18000);
+
+        function scrollToPlatforms() {
+            document.getElementById('platform-anchor-grid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function navigateWizardStep(stepTargetNumericIndex) {
+            if (stepTargetNumericIndex === 3 && !currentSelectedPackageName) {
+                alert("Please select a specific package option from the dropdown choice field entry first!");
+                return;
+            }
+
+            document.querySelectorAll('.wizard-panel-box').forEach(panelNodeElement => {
+                panelNodeElement.classList.remove('active-step');
+            });
+            document.getElementById(`step-panel-${stepTargetNumericIndex}`).classList.add('active-step');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectPlatformFlow(platformKeyReferenceToken) {
+            currentSelectedPlatformKey = platformKeyReferenceToken;
+            
+            const dropLabelTargetElement = document.getElementById('dropdown-selection-platform-label');
+            const menuDropdownDOMTarget = document.getElementById('mainServiceDropdown');
+            const activePlatformDatasetRecord = PLATFORM_INFRASTRUCTURE_DATA_STORE[platformKeyReferenceToken];
+
+            dropLabelTargetElement.innerText = activePlatformDatasetRecord.title;
+            
+            let customOptionRowsHTMLAccumulator = `<option value="" disabled selected>-- Drag down/select a specific package service specification --</option>`;
+            
+            activePlatformDatasetRecord.packages.forEach((packageObj, indexRef) => {
+                customOptionRowsHTMLAccumulator += `<option value="${indexRef}">${packageObj.name}</option>`;
+            });
+
+            menuDropdownDOMTarget.innerHTML = customOptionRowsHTMLAccumulator;
+            currentSelectedPackageName = "";
+            document.getElementById('dynamic-rate-label').innerText = "Rate Metric Matrix: Selection Required";
+
+            navigateWizardStep(2);
+        }
+
+        function captureDropdownPackageValue() {
+            const selectedMenuElementDropdownIndex = document.getElementById('mainServiceDropdown').value;
+            if (selectedMenuElementDropdownIndex === "") return;
+
+            const chosenPackageObject = PLATFORM_INFRASTRUCTURE_DATA_STORE[currentSelectedPlatformKey].packages[selectedMenuElementDropdownIndex];
+            
+            currentSelectedPackageName = chosenPackageObject.name;
+            currentSelectedRatePerThousand = chosenPackageObject.ratePerThousand;
+            
+            // Updates display rate dynamic metric element
+            document.getElementById('dynamic-rate-label').innerText = `Rate Metric Matrix: ₹${currentSelectedRatePerThousand} per 1,000 items`;
+            
+            activeCompiledOrderIDHash = 'MP-' + Math.floor(100000 + Math.random() * 900000);
+            updateLiveSummaryFields();
+        }
+
+        function updateLiveSummaryFields() {
+            if (!currentSelectedPackageName) return;
+
+            const rawQtyInput = document.getElementById('field-custom-qty').value;
+            currentCapturedQtyValue = parseInt(rawQtyInput) || 0;
+            
+            // Dynamic evaluation matching current package rules context values
+            calculatedCurrentOrderCost = currentCapturedQtyValue * (currentSelectedRatePerThousand / 1000);
+
+            const targetAddressUrlLinkInputString = document.getElementById('field-target-link').value || "-- (Endpoint Link Required)";
+            const finalComputedDisplayPriceRepresentation = `₹${calculatedCurrentOrderCost.toFixed(2)}`;
+
+            document.getElementById('summary-lbl-id').innerText = activeCompiledOrderIDHash;
+            document.getElementById('summary-lbl-platform').innerText = currentSelectedPlatformKey.toUpperCase();
+            document.getElementById('summary-lbl-package').innerText = currentSelectedPackageName;
+            document.getElementById('summary-lbl-qty').innerText = currentCapturedQtyValue.toLocaleString();
+            document.getElementById('summary-lbl-cost').innerText = finalComputedDisplayPriceRepresentation;
+
+            const constructedUPIPaymentGatewayStringProtocol = `upi://pay?pa=${CORE_UPI_ADDRESS_ACCOUNT}&pn=Media%20Prime&tr=${activeCompiledOrderIDHash}&tn=Order%20${activeCompiledOrderIDHash}&am=${calculatedCurrentOrderCost > 0 ? calculatedCurrentOrderCost.toFixed(2) : ''}&cu=INR`;
+
+            const qrCanvasWrapperElement = document.getElementById('dynamic-qr-canvas-placeholder');
+            qrCanvasWrapperElement.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(constructedUPIPaymentGatewayStringProtocol)}" alt="UPI QR Block">`;
+        }
+
+        function processFinalCheckoutSubmission() {
+            const endpointTargetLinkVerificationValue = document.getElementById('field-target-link').value.trim();
+
+            if (!endpointTargetLinkVerificationValue || endpointTargetLinkVerificationValue.includes("Link Required")) {
+                alert("Please declare an active content target URL link pointer value field line!");
+                return;
+            }
+
+            if (currentCapturedQtyValue <= 0) {
+                alert("Please type a valid quantity requirement scale integer greater than 0!");
+                return;
+            }
+
+            localizedDatabaseLedgerArray[activeCompiledOrderIDHash] = {
+                id: activeCompiledOrderIDHash,
+                package: `${currentSelectedPackageName} [x${currentCapturedQtyValue.toLocaleString()}]`,
+                link: endpointTargetLinkVerificationValue,
+                cost: `₹${calculatedCurrentOrderCost.toFixed(2)}`,
+                statusCode: 1
+            };
+
+            synchronizeUIRegistryTableTerminal();
+            initiateAsyncSMMServerStateMachinePipelineSimulation(activeCompiledOrderIDHash);
+
+            navigateWizardStep(4);
+        }
+
+        function dispatchPayloadToWhatsAppEndpoint() {
+            const activeOrderReferenceRecordInstance = localizedDatabaseLedgerArray[activeCompiledOrderIDHash];
+            if (!activeOrderReferenceRecordInstance) return;
+
+            const cleanWhatsAppMessage = `📌 *New Order Ticket Locked* \n\n*Order ID:* ${activeOrderReferenceRecordInstance.id}\n*Details:* ${activeOrderReferenceRecordInstance.package}\n*Target URL:* ${activeOrderReferenceRecordInstance.link}\n*Price:* ${activeOrderReferenceRecordInstance.cost}`;
+
+            const browserNavigationTriggerLinkAddressString = `https://wa.me/${DESCRIPTOR_WHATSAPP_PHONE}?text=${encodeURIComponent(cleanWhatsAppMessage)}`;
+            
+            window.open(browserNavigationTriggerLinkAddressString, '_blank');
+        }
+
+        function initiateAsyncSMMServerStateMachinePipelineSimulation(orderHashIdentificationKeyReference) {
+            let coreOperationalStepStateSequenceTrackerIndex = 1;
+
+            const globalThreadLoopReferenceIntervalInstance = setInterval(() => {
+                if (coreOperationalStepStateSequenceTrackerIndex < 4) {
+                    coreOperationalStepStateSequenceTrackerIndex++;
+                    if (localizedDatabaseLedgerArray[orderHashIdentificationKeyReference]) {
+                        localizedDatabaseLedgerArray[orderHashIdentificationKeyReference].statusCode = coreOperationalStepStateSequenceTrackerIndex;
+                        synchronizeUIRegistryTableTerminal();
+                    }
+                } else {
+                    clearInterval(globalThreadLoopReferenceIntervalInstance);
+                }
+            }, 12000);
+        }
+
+        function synchronizeUIRegistryTableTerminal() {
+            const htmlTableRowsContainerTargetDOMElement = document.getElementById('terminal-tbody-rows-registry');
+            const structuralCollectionKeysArrayReferences = Object.keys(localizedDatabaseLedgerArray);
+
+            if (structuralCollectionKeysArrayReferences.length === 0) {
+                htmlTableRowsContainerTargetDOMElement.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 2.5rem 0;">No deployment operations logged inside processing pipeline database registers.</td></tr>`;
+                return;
+            }
+
+            let computedTableOutputRowsHTMLAccumulator = "";
+
+            for (let trackIndex = structuralCollectionKeysArrayReferences.length - 1; trackIndex >= 0; trackIndex--) {
+                const targetRowObjectInstanceRecord = localizedDatabaseLedgerArray[structuralCollectionKeysArrayReferences[trackIndex]];
+
+                let evaluationStringStatusFriendlyTextLabel = "";
+                if (targetRowObjectInstanceRecord.statusCode === 1) evaluationStringStatusFriendlyTextLabel = "Payment Node Verifying";
+                else if (targetRowObjectInstanceRecord.statusCode === 2) evaluationStringStatusFriendlyTextLabel = "SMM Server Cluster Queued";
+                else if (targetRowObjectInstanceRecord.statusCode === 3) evaluationStringStatusFriendlyTextLabel = "Injection Progress Active";
+                else if (targetRowObjectInstanceRecord.statusCode === 4) evaluationStringStatusFriendlyTextLabel = "Finished Successfully";
+
+                computedTableOutputRowsHTMLAccumulator += `
+                    <tr>
+                        <td><strong>${targetRowObjectInstanceRecord.id}</strong></td>
+                        <td>${targetRowObjectInstanceRecord.package}</td>
+                        <td style="color: var(--text-secondary); font-size: 0.85rem; word-break: break-all; min-width: 200px;">${targetRowObjectInstanceRecord.link}</td>
+                        <td><strong>${targetRowObjectInstanceRecord.cost}</strong></td>
+                        <td><span class="badge-status-node st-code-${targetRowObjectInstanceRecord.statusCode}">${evaluationStringStatusFriendlyTextLabel}</span></td>
+                    </tr>
+                `;
+            }
+
+            htmlTableRowsContainerTargetDOMElement.innerHTML = computedTableOutputRowsHTMLAccumulator;
+        }
+
+        function resetWizardPipelineFlow() {
+            currentSelectedPlatformKey = "";
+            currentSelectedPackageName = "";
+            currentSelectedRatePerThousand = FALLBACK_PRICE_PER_THOUSAND;
+            activeCompiledOrderIDHash = "";
+            calculatedCurrentOrderCost = 0;
+            currentCapturedQtyValue = 1000;
+            
+            document.getElementById('field-target-link').value = "";
+            document.getElementById('field-custom-qty').value = "1000";
+            document.getElementById('mainServiceDropdown').value = "";
+            document.getElementById('dynamic-qr-canvas-placeholder').innerHTML = "";
+            document.getElementById('dynamic-rate-label').innerText = "Rate Metric Matrix: Calculating...";
+            
+            document.getElementById('summary-lbl-id').innerText = "--";
+            document.getElementById('summary-lbl-platform').innerText = "--";
+            document.getElementById('summary-lbl-package').innerText = "--";
+            document.getElementById('summary-lbl-qty').innerText = "1,000";
+            document.getElementById('summary-lbl-cost').innerText = "₹0.00";
+
+            navigateWizardStep(1);
+        }
+    </script>
+</body>
+</html>
